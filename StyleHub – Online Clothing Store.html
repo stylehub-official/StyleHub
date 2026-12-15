@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StyleHub – Online Clothing Store</title>
+<meta name="claude:search" content="StyleHub is a demo online clothing store. Visitors browse men, women and kids apparel, search and filter products, add items to a cart, and place a mock order through a checkout form. It looks like a simple e-commerce shop, similar to a college web technology mini project.">
+<style>
+:root{--bg:#faf8f5;--surface:#fff;--text:#1d1b19;--muted:#6b6560;--accent:#c2410c;--accent-t:#fff;--line:#e7e2db;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--surface:#221f1c;--text:#f3efea;--muted:#a39b92;--accent:#fb923c;--accent-t:#1d1b19;--line:#37322d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--surface:#221f1c;--text:#f3efea;--muted:#a39b92;--accent:#fb923c;--accent-t:#1d1b19;--line:#37322d;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.5px}.logo span{color:var(--accent)}
+nav{margin-left:auto;display:flex;gap:14px;align-items:center}
+nav a{color:var(--text);text-decoration:none;font-size:.9rem}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-t);border:0;border-radius:8px;padding:10px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.icon{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px}
+.badge{background:var(--accent);color:var(--accent-t);border-radius:10px;padding:0 7px;font-size:.75rem;margin-left:4px}
+.hero{padding:48px 20px;text-align:center;background:linear-gradient(135deg,#fed7aa,#fecdd3);color:#1d1b19}
+.hero h1{margin:0 0 8px;font-size:clamp(1.8rem,6vw,3rem);letter-spacing:-1px}
+.hero p{margin:0 0 20px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px}
+h2{margin:8px 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input,.tools select,.f input,.f textarea{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.tools input{flex:1;min-width:160px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:20px;padding:6px 14px;white-space:nowrap}
+.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:140px;display:grid;place-items:center;font-size:3.6rem}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info b{font-size:.95rem}.info small{color:var(--muted)}
+.price{font-weight:700;color:var(--accent)}
+.info .btn{margin-top:auto;padding:8px}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+section.about{margin-top:40px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);padding:24px 16px;font-size:.85rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none}
+.ov.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:21;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;overflow-y:auto}
+.drawer.show{display:flex}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .t{font-size:1.6rem}.row .n{flex:1}.row small{color:var(--muted);display:block}
+.q{display:flex;align-items:center;gap:6px}.q button{width:28px;height:28px;border:1px solid var(--line);background:none;color:var(--text);border-radius:6px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:14px 0}
+.f{display:flex;flex-direction:column;gap:10px}.f label{font-size:.85rem;color:var(--muted)}
+.err{color:#dc2626;font-size:.85rem;min-height:1.1em}
+.ok{text-align:center;padding:30px 0}.ok .big{font-size:3rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Style<span>Hub</span></div>
+  <nav>
+    <a href="#shop">Shop</a><a href="#about">About</a>
+    <button class="icon" id="cartBtn" aria-label="Open cart">🛒<span class="badge" id="cnt">0</span></button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Wear what moves you</h1>
+  <p>Fresh styles for men, women and kids at student-friendly prices.</p>
+  <a href="#shop"><button class="btn">Shop now</button></a>
+</div>
+
+<main>
+  <h2 id="shop">Our collection</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search clothes…">
+    <select id="sort"><option value="">Sort by</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="about" id="about">
+    <h2>About StyleHub</h2>
+    <p>StyleHub is a demo online clothing store built with HTML, CSS and JavaScript as an Internet and Web Technology mini project. It shows product listing, search, filtering, a shopping cart and a checkout form with validation.</p>
+  </section>
+</main>
+<footer>© 2026 StyleHub · Demo project, no real payments</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart"></aside>
+
+<script>
+var PRODUCTS=[
+{id:1,n:"Classic White Tee",c:"Men",p:499,e:"👕",bg:"#e0f2fe"},
+{id:2,n:"Slim Fit Jeans",c:"Men",p:1499,e:"👖",bg:"#dbeafe"},
+{id:3,n:"Denim Jacket",c:"Men",p:2299,e:"🧥",bg:"#c7d2fe"},
+{id:4,n:"Floral Summer Dress",c:"Women",p:1799,e:"👗",bg:"#fce7f3"},
+{id:5,n:"Cotton Kurti",c:"Women",p:999,e:"👚",bg:"#fde68a"},
+{id:6,n:"Cozy Knit Sweater",c:"Women",p:1599,e:"🧶",bg:"#fecaca"},
+{id:7,n:"Kids Hoodie",c:"Kids",p:899,e:"🧒",bg:"#bbf7d0"},
+{id:8,n:"Kids Cartoon Tee",c:"Kids",p:449,e:"👶",bg:"#fed7aa"},
+{id:9,n:"Canvas Sneakers",c:"Accessories",p:1299,e:"👟",bg:"#e9d5ff"},
+{id:10,n:"Sports Cap",c:"Accessories",p:349,e:"🧢",bg:"#a5f3fc"},
+{id:11,n:"Wool Scarf",c:"Accessories",p:599,e:"🧣",bg:"#fbcfe8"},
+{id:12,n:"Leather Belt",c:"Accessories",p:699,e:"👔",bg:"#d9f99d"}
+];
+var CATS=["All","Men","Women","Kids","Accessories"];
+var cat="All",cart={};
+try{var s=localStorage.getItem("stylehub-cart");if(s)cart=JSON.parse(s)||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem("stylehub-cart",JSON.stringify(cart))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function rs(n){return "₹"+n.toLocaleString("en-IN")}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function chips(){
+  $("chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
+}
+function grid(){
+  var q=$("q").value.trim().toLowerCase(),s=$("sort").value;
+  var list=PRODUCTS.filter(function(p){return (cat==="All"||p.c===cat)&&p.n.toLowerCase().indexOf(q)>-1});
+  if(s==="lo")list.sort(function(a,b){return a.p-b.p});
+  if(s==="hi")list.sort(function(a,b){return b.p-a.p});
+  $("grid").innerHTML=list.length?list.map(function(p){
+    return '<div class="card"><div class="pic" style="background:'+p.bg+'">'+p.e+'</div><div class="info"><b>'+p.n+'</b><small>'+p.c+'</small><span class="price">'+rs(p.p)+'</span><button class="btn" data-add="'+p.id+'">Add to cart</button></div></div>'
+  }).join(""):'<div class="empty">No products found.</div>';
+}
+function count(){var n=0;for(var k in cart)n+=cart[k];$("cnt").textContent=n;return n}
+function find(id){return PRODUCTS.filter(function(p){return p.id==id})[0]}
+function total(){var t=0;for(var k in cart)t+=find(k).p*cart[k];return t}
+
+function openD(){$("ov").classList.add("show");$("drawer").classList.add("show")}
+function closeD(){$("ov").classList.remove("show");$("drawer").classList.remove("show")}
+function cartView(){
+  var ids=Object.keys(cart),h='<div class="row" style="border:0"><h2 style="margin:0;flex:1">Your cart</h2><button class="icon" data-close="1">✕</button></div>';
+  if(!ids.length){h+='<div class="empty">Your cart is empty.</div>'}
+  else{
+    h+=ids.map(function(k){var p=find(k);return '<div class="row"><div class="t">'+p.e+'</div><div class="n"><b>'+p.n+'</b><small>'+rs(p.p)+'</small></div><div class="q"><button data-dec="'+k+'">−</button><span>'+cart[k]+'</span><button data-inc="'+k+'">+</button></div></div>'}).join("");
+    h+='<div class="tot"><span>Total</span><span>'+rs(total())+'</span></div><button class="btn" data-checkout="1">Proceed to checkout</button><button class="btn ghost" style="margin-top:8px" data-clear="1">Clear cart</button>';
+  }
+  $("drawer").innerHTML=h;
+}
+function checkoutView(){
+  $("drawer").innerHTML='<div class="row" style="border:0"><h2 style="margin:0;flex:1">Checkout</h2><button class="icon" data-back="1">←</button></div><div class="f"><div><label>Full name</label><input id="fn" style="width:100%"></div><div><label>Email</label><input id="fe" type="email" style="width:100%"></div><div><label>Phone (10 digits)</label><input id="fp" inputmode="numeric" style="width:100%"></div><div><label>Delivery address</label><textarea id="fa" rows="3" style="width:100%"></textarea></div><div class="err" id="err"></div><div class="tot"><span>Order total</span><span>'+rs(total())+'</span></div><button class="btn" data-place="1">Place order (cash on delivery)</button></div>';
+}
+function place(){
+  var n=$("fn").value.trim(),e=$("fe").value.trim(),p=$("fp").value.trim(),a=$("fa").value.trim(),m="";
+  if(n.length<2)m="Please enter your name.";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))m="Please enter a valid email.";
+  else if(!/^\d{10}$/.test(p))m="Phone must be 10 digits.";
+  else if(a.length<8)m="Please enter a full address.";
+  if(m){$("err").textContent=m;return}
+  var id="SH"+Math.floor(100000+Math.random()*900000);
+  cart={};save();count();
+  $("drawer").innerHTML='<div class="ok"><div class="big">🎉</div><h2>Order placed!</h2><p>Thank you, '+esc(n)+'. Your order <b>'+id+'</b> will be delivered to your address soon.</p><button class="btn" data-close="1">Continue shopping</button></div>';
+}
+
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest("button");if(!t)return;var d=t.dataset;
+  if(d.c){cat=d.c;chips();grid()}
+  else if(d.add){cart[d.add]=(cart[d.add]||0)+1;save();count();t.textContent="Added ✓";setTimeout(function(){t.textContent="Add to cart"},800)}
+  else if(d.inc){cart[d.inc]++;save();count();cartView()}
+  else if(d.dec){cart[d.dec]--;if(cart[d.dec]<1)delete cart[d.dec];save();count();cartView()}
+  else if(d.clear){cart={};save();count();cartView()}
+  else if(d.checkout)checkoutView();
+  else if(d.back)cartView();
+  else if(d.place)place();
+  else if(d.close)closeD();
+  else if(t.id==="cartBtn"){cartView();openD()}
+});
+$("ov").addEventListener("click",closeD);
+$("q").addEventListener("input",grid);
+$("sort").addEventListener("change",grid);
+chips();grid();count();
+</script>
+</body>
+</html>
